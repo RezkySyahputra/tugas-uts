@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Aplikasi Manajemen Barang</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        h1 { color: #1F3864; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #1F3864; color: white; padding: 10px; }
+        td { border: 1px solid #ddd; padding: 10px; }
+        tr:nth-child(even) { background: #f5f5f5; }
+        form { margin-top: 20px; display: flex; gap: 10px; }
+        input { padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 8px 16px; background: #1F3864; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        a { color: red; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Aplikasi Manajemen Barang</h1>
+    <form action="/tambah" method="post">
+        <input type="text" name="nama" placeholder="Nama Barang" required>
+        <input type="number" name="harga" placeholder="Harga" required>
+        <button type="submit">Tambah</button>
+    </form>
+    <table>
+        <tr><th>ID</th><th>Nama</th><th>Harga</th><th>Aksi</th></tr>
+        {% for b in barang %}
+        <tr>
+            <td>{{ b.id }}</td>
+            <td>{{ b.nama }}</td>
+            <td>Rp{{ b.harga }}</td>
+            <td><a href="/hapus/{{ b.id }}">Hapus</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
